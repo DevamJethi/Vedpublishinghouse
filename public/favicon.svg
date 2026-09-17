@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="4" fill="#782333"/>
+  <!-- Elegant Book / Architectural Monogram -->
+  <path d="M12 36V14C12 12.8954 12.8954 12 14 12H22C23.1046 12 24 12.8954 24 14V36C24 36 21 34 14 34C12.8954 34 12 34.8954 12 36Z" fill="#FBF9F5"/>
+  <path d="M36 36V14C36 12.8954 35.1046 12 34 12H26C24.8954 12 24 12.8954 24 14V36C24 36 27 34 34 34C35.1046 34 36 34.8954 36 36Z" fill="#ECE6DA"/>
+  <line x1="24" y1="12" x2="24" y2="36" stroke="#5B1624" stroke-width="1.5"/>
+  <path d="M17 19H20" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M17 23H20" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M28 19H31" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M28 23H31" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
