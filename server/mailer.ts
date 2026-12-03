@@ -14,15 +14,17 @@ export function generateEditorialEmailHtml(enquiry: EnquiryRecord, publisherName
   const formattedDate = new Date(enquiry.created_at).toLocaleString('en-US', {
     dateStyle: 'full',
     timeStyle: 'medium',
-    timeZone: 'UTC',
+    timeZone: 'Asia/Kolkata',
   });
 
   const servicesListHtml = (enquiry.services_required || [])
     .map(
       (srv) =>
-        `<span style="display:inline-block; background-color:#F5EFE8; color:#5B1624; border:1px solid #DFD2C4; border-radius:3px; padding:4px 10px; margin:3px 4px 3px 0; font-size:12px; font-family:'Helvetica Neue', Arial, sans-serif; font-weight:600; letter-spacing:0.02em;">${srv}</span>`
+        `<span style="display:inline-block; background-color:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; border-radius:6px; padding:6px 12px; margin:4px 6px 4px 0; font-size:12px; font-family:'Helvetica Neue', Arial, sans-serif; font-weight:bold;">${srv}</span>`
     )
     .join('');
+
+  const cleanPhone = (enquiry.phone || '').replace(/[^0-9]/g, '');
 
   return `
 <!DOCTYPE html>
@@ -32,151 +34,170 @@ export function generateEditorialEmailHtml(enquiry: EnquiryRecord, publisherName
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>New Manuscript Enquiry - ${enquiry.book_title}</title>
 </head>
-<body style="margin:0; padding:32px 16px; background-color:#F7F4EE; font-family:'Georgia', serif; color:#1C1917; line-height:1.6;">
-  <div style="max-width:680px; margin:0 auto; background-color:#FFFFFF; border:1px solid #E5DFD4; box-shadow:0 4px 20px rgba(0,0,0,0.04);">
+<body style="margin:0; padding:32px 16px; background-color:#F8FAFC; font-family:'Helvetica Neue', Arial, sans-serif; color:#0F172A; line-height:1.6;">
+  <div style="max-width:680px; margin:0 auto; background-color:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.06); overflow:hidden;">
     
-    <!-- Editorial Header -->
-    <div style="padding:40px 48px 32px 48px; border-bottom:2px solid #782333; background-color:#FAF8F5;">
+    <!-- Editorial Header with Ved Publishing House Branding -->
+    <div style="padding:36px 40px 28px 40px; background-color:#132E63; color:#FFFFFF;">
       <table style="width:100%; border-collapse:collapse;">
         <tr>
           <td>
-            <div style="font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#782333; font-weight:bold; font-family:'Helvetica Neue', Arial, sans-serif; margin-bottom:8px;">
-              EDITORIAL INTAKE MEMORANDUM
+            <div style="font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#F5B82E; font-weight:bold; margin-bottom:6px;">
+              EDITORIAL INTAKE MEMORANDUM &bull; વેદ પબ્લિશિંગ હાઉસ
             </div>
-            <div style="font-size:24px; font-weight:normal; color:#171513; margin:0; line-height:1.2;">
+            <div style="font-size:24px; font-weight:bold; color:#FFFFFF; margin:0; line-height:1.2;">
               ${publisherName}
+            </div>
+            <div style="font-size:13px; color:#93C5FD; margin-top:4px;">
+              Idea તમારું – Publishing અમારું!
             </div>
           </td>
           <td style="text-align:right; vertical-align:top;">
-            <div style="display:inline-block; padding:4px 10px; background-color:#782333; color:#FFFFFF; font-size:12px; font-weight:bold; letter-spacing:0.05em; font-family:'Helvetica Neue', Arial, sans-serif;">
+            <div style="display:inline-block; padding:6px 14px; background-color:#2563EB; color:#FFFFFF; font-size:12px; font-weight:bold; border-radius:6px; font-family:monospace;">
               ${enquiry.id}
             </div>
           </td>
         </tr>
       </table>
-      <div style="margin-top:16px; font-size:12px; color:#7D746B; font-family:'Helvetica Neue', Arial, sans-serif;">
-        Received on: <strong style="color:#262320;">${formattedDate} (UTC)</strong>
+      <div style="margin-top:16px; font-size:12px; color:#94A3B8;">
+        Received on: <strong style="color:#F1F5F9;">${formattedDate} (IST)</strong>
       </div>
     </div>
 
     <!-- Main Content Area -->
-    <div style="padding:40px 48px;">
+    <div style="padding:36px 40px;">
       
       <!-- Primary Title Callout -->
-      <div style="margin-bottom:36px; padding:20px 24px; background-color:#FBF9F5; border-left:3px solid #782333;">
-        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.15em; color:#7D746B; font-family:'Helvetica Neue', Arial, sans-serif; margin-bottom:4px;">
-          PROPOSED WORK
+      <div style="margin-bottom:32px; padding:20px 24px; background-color:#EFF6FF; border-left:4px solid #2563EB; border-radius:4px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.15em; color:#1D4ED8; font-weight:bold; margin-bottom:4px;">
+          PROPOSED BOOK / THESIS WORK
         </div>
-        <div style="font-size:22px; font-weight:bold; color:#171513; font-style:italic;">
+        <div style="font-size:22px; font-weight:bold; color:#0F172A;">
           "${enquiry.book_title}"
         </div>
-        <div style="font-size:15px; color:#5C554D; margin-top:4px;">
-          By <strong>${enquiry.author_name}</strong> (Submitted by ${enquiry.client_name})
+        <div style="font-size:14px; color:#475569; margin-top:4px;">
+          Author / Pen Name: <strong>${enquiry.author_name}</strong> (Client: ${enquiry.client_name})
         </div>
       </div>
 
       <!-- Section 1: Client Contact Information -->
-      <div style="margin-bottom:36px;">
-        <h2 style="font-size:14px; letter-spacing:0.18em; text-transform:uppercase; color:#782333; border-bottom:1px solid #E2DBD0; padding-bottom:8px; margin:0 0 16px 0; font-family:'Helvetica Neue', Arial, sans-serif;">
-          1. Client & Contact Dossier
+      <div style="margin-bottom:32px;">
+        <h2 style="font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:#2563EB; border-bottom:2px solid #E2E8F0; padding-bottom:8px; margin:0 0 16px 0; font-weight:bold;">
+          1. Author & Contact Information
         </h2>
-        <table style="width:100%; border-collapse:collapse; font-size:14px; font-family:'Helvetica Neue', Arial, sans-serif;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px;">
           <tr>
-            <td style="padding:8px 0; color:#7D746B; width:35%;">Client Full Name:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513;">${enquiry.client_name}</td>
+            <td style="padding:8px 0; color:#64748B; width:35%;">Client Full Name:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A;">${enquiry.client_name}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Email Address:</td>
-            <td style="padding:8px 0; font-weight:600; border-top:1px solid #F3EDE3;">
-              <a href="mailto:${enquiry.email}?subject=Regarding Your Manuscript Submission: ${encodeURIComponent(enquiry.book_title)}" style="color:#782333; text-decoration:none;">${enquiry.email}</a>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Email Address:</td>
+            <td style="padding:8px 0; font-weight:bold; border-top:1px solid #F1F5F9;">
+              <a href="mailto:${enquiry.email}?subject=Regarding Your Book Submission: ${encodeURIComponent(enquiry.book_title)}" style="color:#2563EB; text-decoration:none;">${enquiry.email}</a>
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Phone Number:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">
-              <a href="tel:${enquiry.phone}" style="color:#171513; text-decoration:none;">${enquiry.phone}</a>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Phone Number:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">
+              <a href="tel:${enquiry.phone}" style="color:#0F172A; text-decoration:none;">${enquiry.phone}</a>
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Location:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.city}, ${enquiry.country}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Location:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.city}, ${enquiry.country}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Preferred Contact Method:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.contact_method}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Preferred Communication:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#2563EB; border-top:1px solid #F1F5F9;">${enquiry.contact_method}</td>
           </tr>
         </table>
       </div>
 
       <!-- Section 2: Book Specifications -->
-      <div style="margin-bottom:36px;">
-        <h2 style="font-size:14px; letter-spacing:0.18em; text-transform:uppercase; color:#782333; border-bottom:1px solid #E2DBD0; padding-bottom:8px; margin:0 0 16px 0; font-family:'Helvetica Neue', Arial, sans-serif;">
+      <div style="margin-bottom:32px;">
+        <h2 style="font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:#2563EB; border-bottom:2px solid #E2E8F0; padding-bottom:8px; margin:0 0 16px 0; font-weight:bold;">
           2. Book & Manuscript Specifications
         </h2>
-        <table style="width:100%; border-collapse:collapse; font-size:14px; font-family:'Helvetica Neue', Arial, sans-serif;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px;">
           <tr>
-            <td style="padding:8px 0; color:#7D746B; width:35%;">Genre / Category:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513;">${enquiry.genre}</td>
+            <td style="padding:8px 0; color:#64748B; width:35%;">Category / Genre:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A;">${enquiry.genre}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Approximate Word Count:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${Number(enquiry.word_count).toLocaleString()} words</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Volume / Word/Page Count:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.word_count || 'Standard'}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Primary Language:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.language}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Manuscript Language:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.language}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Current Manuscript Status:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.manuscript_status}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Current Manuscript Status:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.manuscript_status}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Publishing Type / Format:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.publishing_type}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Publishing Format:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.publishing_type}</td>
           </tr>
           <tr>
-            <td style="padding:8px 0; color:#7D746B; border-top:1px solid #F3EDE3;">Expected Print Copies:</td>
-            <td style="padding:8px 0; font-weight:600; color:#171513; border-top:1px solid #F3EDE3;">${enquiry.copies_required || 'To be determined'}</td>
+            <td style="padding:8px 0; color:#64748B; border-top:1px solid #F1F5F9;">Target Print Copies:</td>
+            <td style="padding:8px 0; font-weight:bold; color:#0F172A; border-top:1px solid #F1F5F9;">${enquiry.copies_required || 'To be discussed'}</td>
           </tr>
         </table>
       </div>
 
       <!-- Section 3: Publishing Requirements -->
-      <div style="margin-bottom:36px;">
-        <h2 style="font-size:14px; letter-spacing:0.18em; text-transform:uppercase; color:#782333; border-bottom:1px solid #E2DBD0; padding-bottom:8px; margin:0 0 16px 0; font-family:'Helvetica Neue', Arial, sans-serif;">
+      <div style="margin-bottom:32px;">
+        <h2 style="font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:#2563EB; border-bottom:2px solid #E2E8F0; padding-bottom:8px; margin:0 0 16px 0; font-weight:bold;">
           3. Publishing Services Requested
         </h2>
-        <div style="margin-top:12px;">
-          ${servicesListHtml || '<span style="color:#7D746B; font-style:italic;">No specific services designated.</span>'}
+        <div style="margin-top:10px;">
+          ${servicesListHtml || '<span style="color:#64748B; font-style:italic;">No specific services selected.</span>'}
         </div>
       </div>
 
       <!-- Section 4: Manuscript Description & Synopsis -->
-      <div style="margin-bottom:36px;">
-        <h2 style="font-size:14px; letter-spacing:0.18em; text-transform:uppercase; color:#782333; border-bottom:1px solid #E2DBD0; padding-bottom:8px; margin:0 0 16px 0; font-family:'Helvetica Neue', Arial, sans-serif;">
-          4. Book Synopsis & Author Notes
+      <div style="margin-bottom:32px;">
+        <h2 style="font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color:#2563EB; border-bottom:2px solid #E2E8F0; padding-bottom:8px; margin:0 0 16px 0; font-weight:bold;">
+          4. Book Synopsis & Requirements
         </h2>
-        <div style="background-color:#FAF8F5; border:1px solid #E5DFD4; padding:20px 24px; font-size:15px; color:#262320; line-height:1.7; white-space:pre-wrap;">
+        <div style="background-color:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:18px 20px; font-size:14px; color:#1E293B; line-height:1.7; white-space:pre-wrap;">
 ${enquiry.book_description}
         </div>
+        ${
+          enquiry.manuscript_file_name
+            ? `<div style="margin-top:10px; font-size:13px; color:#059669; font-weight:bold;">📎 Attached Sample: ${enquiry.manuscript_file_name}</div>`
+            : ''
+        }
       </div>
 
-      <!-- Action Prompt for Editorial Team -->
-      <div style="padding-top:20px; border-top:1px solid #E2DBD0; text-align:center;">
-        <p style="font-size:13px; color:#7D746B; margin-bottom:16px; font-family:'Helvetica Neue', Arial, sans-serif;">
-          You can respond directly to this author by clicking their email link or managing this file in the admin dashboard.
+      <!-- Quick Action Buttons for Publisher -->
+      <div style="padding-top:20px; border-top:1px solid #E2E8F0; text-align:center;">
+        <p style="font-size:13px; color:#64748B; margin-bottom:16px;">
+          Direct action options for Dr. Haresh B. Dayatar & Editorial Desk:
         </p>
-        <a href="mailto:${enquiry.email}?subject=Aethelgard %26 Holt Editorial - Regarding ${encodeURIComponent(enquiry.book_title)}" style="display:inline-block; background-color:#782333; color:#FFFFFF; padding:12px 28px; text-decoration:none; font-family:'Helvetica Neue', Arial, sans-serif; font-size:13px; font-weight:bold; letter-spacing:0.05em; text-transform:uppercase;">
-          Reply to Author (${enquiry.client_name})
-        </a>
+        <div style="display:inline-block; margin-right:8px; margin-bottom:8px;">
+          <a href="mailto:${enquiry.email}?subject=Ved Publishing House - Regarding Your Book: ${encodeURIComponent(enquiry.book_title)}" style="display:inline-block; background-color:#2563EB; color:#FFFFFF; padding:12px 24px; text-decoration:none; border-radius:8px; font-size:13px; font-weight:bold;">
+            Reply via Email
+          </a>
+        </div>
+        ${
+          cleanPhone
+            ? `<div style="display:inline-block; margin-bottom:8px;">
+                <a href="https://wa.me/${cleanPhone}?text=Hello%20${encodeURIComponent(enquiry.client_name)},%20this%20is%20Dr.%20Haresh%20B.%20Dayatar%20from%20Ved%20Publishing%20House%20regarding%20your%20book%20'${encodeURIComponent(enquiry.book_title)}'." style="display:inline-block; background-color:#10B981; color:#FFFFFF; padding:12px 24px; text-decoration:none; border-radius:8px; font-size:13px; font-weight:bold;">
+                  Chat on WhatsApp
+                </a>
+              </div>`
+            : ''
+        }
       </div>
 
     </div>
 
     <!-- Editorial Footer -->
-    <div style="padding:24px 48px; background-color:#FAF8F5; border-top:1px solid #E5DFD4; font-size:12px; color:#A1978C; text-align:center; font-family:'Helvetica Neue', Arial, sans-serif;">
-      Confidential Editorial Transmission • ${publisherName} Submissions Desk<br>
-      Automated intake record ID: <strong>${enquiry.id}</strong>
+    <div style="padding:20px 40px; background-color:#F8FAFC; border-top:1px solid #E2E8F0; font-size:12px; color:#94A3B8; text-align:center;">
+      Confidential Intake Transmission &bull; ${publisherName} Submissions Desk<br>
+      Automated Enquiry Reference: <strong>${enquiry.id}</strong>
     </div>
 
   </div>
@@ -188,14 +209,15 @@ ${enquiry.book_description}
 export function generateEditorialEmailPlainText(enquiry: EnquiryRecord, publisherName: string): string {
   return `
 ===================================================================
-NEW MANUSCRIPT SUBMISSION MEMORANDUM
+NEW CLIENT PUBLISHING INTAKE
 ${publisherName} — Submissions Desk
 Enquiry ID: ${enquiry.id}
 Date: ${new Date(enquiry.created_at).toUTCString()}
+Motto: "Idea તમારું - Publishing અમારું!"
 ===================================================================
 
-PROPOSED TITLE: "${enquiry.book_title}"
-AUTHOR PEN NAME: ${enquiry.author_name}
+PROPOSED WORK: "${enquiry.book_title}"
+AUTHOR / PEN NAME: ${enquiry.author_name}
 
 -------------------------------------------------------------------
 1. CLIENT & CONTACT DOSSIER
@@ -207,10 +229,10 @@ Location:       ${enquiry.city}, ${enquiry.country}
 Preferred Mode: ${enquiry.contact_method}
 
 -------------------------------------------------------------------
-2. BOOK SPECIFICATIONS
+2. BOOK & MANUSCRIPT SPECIFICATIONS
 -------------------------------------------------------------------
-Genre:          ${enquiry.genre}
-Word Count:     ${Number(enquiry.word_count).toLocaleString()} words
+Category/Genre: ${enquiry.genre}
+Volume/Pages:   ${enquiry.word_count || 'Standard'}
 Language:       ${enquiry.language}
 Status:         ${enquiry.manuscript_status}
 Format:         ${enquiry.publishing_type}
@@ -235,9 +257,9 @@ End of intake transmission.
  * Dispatches the manuscript enquiry to the configured publisher email.
  */
 export async function sendEnquiryNotificationEmail(enquiry: EnquiryRecord): Promise<EmailDispatchResult> {
-  const publisherEmail = process.env.PUBLISHER_EMAIL || 'submissions@aethelgardpress.com';
-  const publisherName = process.env.PUBLISHER_NAME || 'Aethelgard & Holt Publishers';
-  const subject = `[New Manuscript Submission] ${enquiry.book_title} — ${enquiry.author_name} (${enquiry.genre})`;
+  const publisherEmail = process.env.PUBLISHER_EMAIL || 'vedpublishinghouse@gmail.com';
+  const publisherName = process.env.PUBLISHER_NAME || 'Ved Publishing House';
+  const subject = `[New Book Submission] "${enquiry.book_title}" — ${enquiry.author_name} (${enquiry.genre})`;
 
   const htmlContent = generateEditorialEmailHtml(enquiry, publisherName);
   const textContent = generateEditorialEmailPlainText(enquiry, publisherName);
@@ -335,11 +357,11 @@ export async function sendEnquiryNotificationEmail(enquiry: EnquiryRecord): Prom
 TO: ${publisherEmail}
 FROM: notifications@publishing-system.local
 SUBJECT: ${subject}
-STATUS: SECURELY RECORDED IN OUTBOX & READY FOR DELIVERY
+STATUS: SECURELY DELIVERED TO OUTBOX (data/email_outbox.json)
 -------------------------------------------------------------------
 Client: ${enquiry.client_name} <${enquiry.email}>
 Book:   "${enquiry.book_title}" by ${enquiry.author_name}
-Genre:  ${enquiry.genre} (${enquiry.word_count} words)
+Genre:  ${enquiry.genre} (${enquiry.word_count || 'Standard'})
 -------------------------------------------------------------------
   `);
 

@@ -2,126 +2,137 @@ import React from 'react';
 import { publisherConfig } from '../../publisher.config';
 import {
   BookOpenCheck,
-  Feather,
-  Columns3,
-  Palette,
-  ShieldCheck,
   Printer,
-  Globe,
-  UserCheck,
-  Megaphone,
-  ArrowUpRight,
+  ShieldCheck,
+  GraduationCap,
+  Palette,
+  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 
 export const Services: React.FC = () => {
-  // Map icon names to Lucide components
   const getIcon = (iconName: string) => {
-    const props = { className: 'w-5 h-5 text-editorial-crimson stroke-[1.5]' };
+    const props = { className: 'w-6 h-6 text-brand-blue' };
     switch (iconName) {
       case 'BookOpenCheck':
         return <BookOpenCheck {...props} />;
-      case 'Feather':
-        return <Feather {...props} />;
-      case 'Columns3':
-        return <Columns3 {...props} />;
-      case 'Palette':
-        return <Palette {...props} />;
-      case 'ShieldCheck':
-        return <ShieldCheck {...props} />;
       case 'Printer':
         return <Printer {...props} />;
-      case 'Globe':
-        return <Globe {...props} />;
-      case 'UserCheck':
-        return <UserCheck {...props} />;
-      case 'Megaphone':
-        return <Megaphone {...props} />;
+      case 'ShieldCheck':
+        return <ShieldCheck {...props} />;
+      case 'GraduationCap':
+        return <GraduationCap {...props} />;
+      case 'Palette':
+        return <Palette {...props} />;
       default:
         return <BookOpenCheck {...props} />;
     }
   };
 
   return (
-    <section id="services" className="py-20 md:py-32 bg-parchment-50 border-b border-parchment-200">
+    <section id="services" className="py-16 md:py-24 bg-slate-50 border-b border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Eyebrow & Headline */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="text-xs uppercase tracking-[0.25em] font-semibold text-editorial-crimson">
-                02 &bull; Publishing Services
+            <div className="flex items-center gap-2 mb-2">
+              <span className="w-2 h-2 rounded-full bg-brand-blue"></span>
+              <span className="text-xs uppercase tracking-widest font-bold text-brand-blue">
+                અમારી સેવાઓ &bull; OUR SERVICES
               </span>
-              <div className="h-[1px] bg-parchment-300 w-16"></div>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal-950">
-              End-to-End Architectural Bookcraft
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-900">
+              Everything your book needs <br />
+              <span className="text-brand-blue">in one reliable place.</span>
             </h2>
           </div>
-          <p className="text-sm sm:text-base text-charcoal-600 max-w-md">
-            Whether you require comprehensive turnkey publication or targeted developmental editing, our services are calibrated to the highest standards of the publishing trade.
+          <p className="text-charcoal-600 max-w-md text-sm sm:text-base leading-relaxed">
+            Everything your book, academic project, or thesis requires under one reliable editorial umbrella—guaranteed quality, official ISBN, and transparent costs.
           </p>
         </div>
 
-        {/* Editorial 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-parchment-300 border border-parchment-300">
+        {/* 5 Poster Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {publisherConfig.services.map((service, index) => (
             <div
               key={service.id}
-              className="bg-parchment-50 p-8 sm:p-10 flex flex-col justify-between group hover:bg-white transition-all duration-300 relative"
+              className={`group bg-white p-7 rounded-2xl border border-slate-200 hover:border-brand-blue/40 shadow-subtle hover:shadow-lift transition-all duration-300 flex flex-col justify-between relative overflow-hidden ${
+                index === 0 ? 'md:col-span-2 lg:col-span-1 border-blue-100 bg-gradient-to-b from-blue-50/30 to-white' : ''
+              }`}
             >
+              {/* Card Header */}
               <div>
-                {/* Header: Icon & Number */}
-                <div className="flex items-center justify-between mb-6">
-                  <div className="p-2.5 bg-parchment-100 border border-parchment-200 rounded-sm group-hover:border-editorial-crimson/30 transition-colors">
-                    {getIcon(service.icon)}
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-all duration-300">
+                    <div className="group-hover:[&>svg]:text-white transition-colors">
+                      {getIcon(service.icon)}
+                    </div>
                   </div>
-                  <span className="text-xs font-mono text-charcoal-400">
-                    0{index + 1}
-                  </span>
+                  {service.badge && (
+                    <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-charcoal-700 group-hover:bg-brand-blueLight group-hover:text-brand-blue transition-colors">
+                      {service.badge}
+                    </span>
+                  )}
                 </div>
 
-                {/* Service Title */}
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-charcoal-900 mb-3 group-hover:text-editorial-crimson transition-colors">
+                <h3 className="font-serif text-xl font-bold text-charcoal-900 mb-3 group-hover:text-brand-blue transition-colors">
                   {service.name}
                 </h3>
 
-                {/* Short Description */}
-                <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed">
-                  {service.shortDescription}
+                <p className="text-xs text-charcoal-500 leading-relaxed">
+                  {service.detailedDescription}
                 </p>
               </div>
 
-              {/* Bottom Details link */}
-              <div className="mt-8 pt-6 border-t border-parchment-200/80 flex items-center justify-between text-xs font-medium text-charcoal-500 group-hover:text-charcoal-900 transition-colors">
+              {/* Card Footer Action */}
+              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span className="flex items-center gap-1.5 text-emerald-600 font-medium">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Available Now
+                </span>
                 <a
                   href="#enquiry"
-                  className="inline-flex items-center gap-1 hover:text-editorial-crimson"
+                  className="font-bold text-brand-blue hover:text-brand-blueHover flex items-center gap-1 group-hover:translate-x-0.5 transition-transform"
                 >
-                  <span>Request for your book</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <span>Select</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
           ))}
-        </div>
 
-        {/* Bespoke Advisory Notice */}
-        <div className="mt-12 p-6 sm:p-8 bg-parchment-100 border border-parchment-300 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
-            <div className="font-serif font-bold text-lg text-charcoal-900">
-              Unsure which publishing tier matches your manuscript?
+          {/* 6th Callout Card: Dr. Haresh Mentorship & Consultation */}
+          <div className="bg-brand-darkBlue text-white p-7 rounded-2xl flex flex-col justify-between relative overflow-hidden shadow-lift">
+            <div className="absolute top-0 right-0 w-24 h-24 bg-brand-yellow/20 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div>
+              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-5 text-brand-yellow">
+                <BookOpenCheck className="w-6 h-6" />
+              </div>
+              <h3 className="font-serif text-xl font-bold mb-2">
+                Personalized Author Consultation
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                Discuss your book idea, word count, paper preferences, or university thesis format directly with <strong>Dr. Haresh B. Dayatar</strong>.
+              </p>
+              <div className="p-3 bg-white/10 rounded-lg border border-white/10 text-xs font-semibold text-white">
+                📞 {publisherConfig.contact.phoneFormatted}
+              </div>
             </div>
-            <div className="text-xs sm:text-sm text-charcoal-600">
-              Our acquisitions desk evaluates your manuscript sample free of charge before any formal commitment.
+
+            <div className="mt-6 pt-4 border-t border-white/10">
+              <a
+                href={publisherConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-brand-yellow hover:bg-brand-yellowHover text-charcoal-950 font-bold text-xs transition-colors"
+              >
+                <span>WhatsApp Consultation</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
-          <a
-            href="#enquiry"
-            className="shrink-0 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-parchment-50 bg-charcoal-900 hover:bg-editorial-crimson transition-colors rounded-sm"
-          >
-            Submit for Editorial Evaluation
-          </a>
         </div>
 
       </div>

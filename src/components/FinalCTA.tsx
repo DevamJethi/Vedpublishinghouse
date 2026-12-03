@@ -1,42 +1,50 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import { publisherConfig } from '../../publisher.config';
 
 export const FinalCTA: React.FC = () => {
   return (
-    <section className="py-20 md:py-28 bg-charcoal-950 text-parchment-50 relative overflow-hidden border-b border-charcoal-900">
-      {/* Background Subtle Monogram Accent */}
-      <div 
-        className="absolute -right-20 -bottom-20 text-[260px] font-serif font-bold text-white/[0.02] pointer-events-none select-none leading-none"
-        aria-hidden="true"
-      >
-        A&H
-      </div>
+    <section className="py-20 md:py-24 bg-brand-darkBlue text-white relative overflow-hidden">
+      {/* Decorative Accents matching Theme Reference */}
+      <div className="absolute top-0 right-1/4 w-32 h-32 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-brand-blue/20 rounded-full blur-2xl pointer-events-none"></div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
-        <div className="inline-flex items-center gap-2 py-1 px-3 bg-white/5 border border-white/10 text-parchment-300 text-xs font-medium tracking-widest uppercase rounded-sm">
-          Begin Your Publishing Journey
+        <div className="inline-flex items-center gap-2 py-1 px-4 bg-white/10 border border-white/20 text-brand-yellow text-xs font-bold uppercase tracking-wider rounded-full">
+          <span>તમારો વિચાર... અમારી કલમ...</span>
         </div>
 
-        <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal text-white tracking-tight">
-          Ready to Publish Your Story?
+        <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+          Idea તમારું – <br />
+          <span className="text-brand-yellow">Publishing અમારું!</span>
         </h2>
 
-        <p className="text-base sm:text-lg text-parchment-300 max-w-2xl mx-auto font-light leading-relaxed">
-          Tell us about your book and our publishing team will get in touch with you.
+        <p className="text-base sm:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
+          Join hundreds of satisfied authors, professors, and researchers who have published their books, theses, and anthologies with Ved Publishing House.
         </p>
 
-        <div className="pt-4">
+        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
             href="#enquiry"
-            className="inline-flex items-center gap-2.5 px-8 py-4 bg-editorial-crimson hover:bg-editorial-crimsonLight text-parchment-50 text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-sm shadow-lift transition-all"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-blue hover:bg-brand-blueHover text-white text-sm font-bold rounded-xl shadow-lift transition-all"
           >
-            <span>Submit Your Publishing Enquiry</span>
+            <span>Fill Publishing Form</span>
             <ArrowRight className="w-4 h-4" />
+          </a>
+
+          <a
+            href={publisherConfig.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-lift transition-all"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>Chat on WhatsApp</span>
           </a>
         </div>
 
-        <div className="pt-6 text-xs text-charcoal-400 font-serif italic">
-          Zero obligation &bull; Complete copyright retention &bull; Direct editorial review
+        <div className="pt-6 text-xs text-slate-400">
+          Official ISBN &bull; 100% Author Rights &bull; Punctual Delivery &bull; Personalized Support
         </div>
       </div>
     </section>

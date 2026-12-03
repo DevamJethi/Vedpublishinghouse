@@ -1,8 +1,14 @@
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
+import { supabase } from './supabase.js';
 
-export type EnquiryStatus = 'New' | 'Contacted' | 'In Discussion' | 'Published' | 'Closed';
+export type EnquiryStatus =
+  | 'New'
+  | 'Contacted'
+  | 'In Discussion'
+  | 'Published'
+  | 'Closed';
 
 export interface EnquiryRecord {
   id: string;
@@ -40,42 +46,31 @@ export interface EmailLogRecord {
   error?: string;
 }
 
+/*
+ * Email outbox is still kept locally for development/testing.
+ * Enquiries themselves are now stored in Supabase.
+ */
+
 const DATA_DIR = path.resolve(process.cwd(), 'data');
-const DB_FILE = path.join(DATA_DIR, 'enquiries.json');
 const OUTBOX_FILE = path.join(DATA_DIR, 'email_outbox.json');
 
 function ensureDirectoryExistence(filePath: string) {
   const dirname = path.dirname(filePath);
+
   if (!fs.existsSync(dirname)) {
     fs.mkdirSync(dirname, { recursive: true });
   }
 }
 
 class PublishingDatabase {
-  private memoryEnquiries: Map<string, EnquiryRecord> = new Map();
   private memoryOutbox: EmailLogRecord[] = [];
-  private initialized = false;
 
   constructor() {
-    this.init();
+    this.initOutbox();
   }
 
-  private init() {
-    if (this.initialized) return;
-    ensureDirectoryExistence(DB_FILE);
-
-    if (fs.existsSync(DB_FILE)) {
-      try {
-        const raw = fs.readFileSync(DB_FILE, 'utf-8');
-        const list: EnquiryRecord[] = JSON.parse(raw);
-        list.forEach((item) => this.memoryEnquiries.set(item.id, item));
-      } catch (err) {
-        console.error('Error reading database file, initializing fresh:', err);
-      }
-    } else {
-      // Seed with initial realistic exemplary publishing enquiries for showcase
-      this.seedInitialData();
-    }
+  private initOutbox() {
+    ensureDirectoryExistence(OUTBOX_FILE);
 
     if (fs.existsSync(OUTBOX_FILE)) {
       try {
@@ -85,207 +80,220 @@ class PublishingDatabase {
         this.memoryOutbox = [];
       }
     }
-
-    this.initialized = true;
-  }
-
-  private persist() {
-    try {
-      ensureDirectoryExistence(DB_FILE);
-      const list = Array.from(this.memoryEnquiries.values());
-      const tempFile = `${DB_FILE}.tmp.${Date.now()}`;
-      fs.writeFileSync(tempFile, JSON.stringify(list, null, 2), 'utf-8');
-      fs.renameSync(tempFile, DB_FILE);
-    } catch (err) {
-      console.error('Error persisting database:', err);
-    }
   }
 
   private persistOutbox() {
     try {
       ensureDirectoryExistence(OUTBOX_FILE);
+
       const tempFile = `${OUTBOX_FILE}.tmp.${Date.now()}`;
-      fs.writeFileSync(tempFile, JSON.stringify(this.memoryOutbox, null, 2), 'utf-8');
+
+      fs.writeFileSync(
+        tempFile,
+        JSON.stringify(this.memoryOutbox, null, 2),
+        'utf-8'
+      );
+
       fs.renameSync(tempFile, OUTBOX_FILE);
     } catch (err) {
-      console.error('Error persisting outbox:', err);
+      console.error('Error persisting email outbox:', err);
     }
   }
 
-  private seedInitialData() {
-    const samples: EnquiryRecord[] = [
-      {
-        id: 'ENQ-' + crypto.randomBytes(3).toString('hex').toUpperCase(),
-        created_at: new Date(Date.now() - 1000 * 60 * 60 * 26).toISOString(),
-        client_name: 'Eleanor Vance',
-        email: 'e.vance@hillhouse-literary.org',
-        phone: '+1 (617) 555-0192',
-        city: 'Boston',
-        country: 'United States',
-        contact_method: 'Email',
-        book_title: 'Echoes of the Solitary Watch',
-        author_name: 'Eleanor M. Vance',
-        genre: 'Literary Fiction',
-        word_count: 88500,
-        language: 'English',
-        manuscript_status: 'Complete Manuscript',
-        copies_required: '1,500 Hardcover Editions',
-        publishing_type: 'Print + Digital Simultaneous Release',
-        services_required: ['Editing & Proofreading', 'Cover Art & Jacket Design', 'Fine Printing & Production', 'Global Distribution'],
-        book_description: 'A multi-generational novel exploring memory, architectural decay, and inheritance along the rugged coast of Maine. The manuscript was developed over four years with mentorship from the New England Writers Guild.',
-        status: 'In Discussion',
-        admin_notes: 'Initial editorial review highly positive. Pacing in Part II is exquisite. Scheduled zoom consultation for Tuesday.',
-      },
-      {
-        id: 'ENQ-' + crypto.randomBytes(3).toString('hex').toUpperCase(),
-        created_at: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-        client_name: 'Dr. Arthur Sterling',
-        email: 'sterling.arthur@oxford-fellows.co.uk',
-        phone: '+44 20 7946 0918',
-        city: 'Oxford',
-        country: 'United Kingdom',
-        contact_method: 'Email',
-        book_title: 'The Cartography of Silent Thought',
-        author_name: 'Arthur Sterling, Ph.D.',
-        genre: 'Philosophy & Academic',
-        word_count: 104000,
-        language: 'English',
-        manuscript_status: 'Complete Manuscript',
-        copies_required: '2,000 Copies (Dual Format)',
-        publishing_type: 'Print + Digital Simultaneous Release',
-        services_required: ['Manuscript Evaluation', 'Interior Typography & Book Design', 'ISBN & Publishing Rights Support', 'Global Distribution'],
-        book_description: 'A rigorous philosophical examination of internal dialogue, contemplative traditions in early European thought, and modern cognitive philosophy.',
-        status: 'New',
-      },
-      {
-        id: 'ENQ-' + crypto.randomBytes(3).toString('hex').toUpperCase(),
-        created_at: new Date(Date.now() - 1000 * 60 * 60 * 74).toISOString(),
-        client_name: 'Maya Chen',
-        email: 'maya.chen.author@gmail.com',
-        phone: '+1 (415) 890-3412',
-        city: 'San Francisco',
-        country: 'United States',
-        contact_method: 'Phone',
-        book_title: 'Silk and Silicon',
-        author_name: 'Maya Chen',
-        genre: 'Biography & Memoir',
-        word_count: 72000,
-        language: 'English',
-        manuscript_status: 'First Draft Complete',
-        copies_required: '500 Limited Run',
-        publishing_type: 'Collector\'s / Limited Fine Binding',
-        services_required: ['Editing & Proofreading', 'Cover Art & Jacket Design', 'Fine Printing & Production'],
-        book_description: 'A personal memoir exploring three generations of women weaving silk textiles in Suzhou and writing firmware in the nascent years of Silicon Valley.',
-        status: 'Contacted',
-        admin_notes: 'Sent preliminary proposal guidelines and pricing schedule for limited letterpress binding.',
-      }
-    ];
+  /*
+   * Create enquiry in Supabase
+   */
+  public async createEnquiry(
+    data: Omit<EnquiryRecord, 'id' | 'created_at' | 'status'>
+  ): Promise<EnquiryRecord> {
+    const id =
+      'ENQ-' + crypto.randomBytes(3).toString('hex').toUpperCase();
 
-    samples.forEach((sample) => this.memoryEnquiries.set(sample.id, sample));
-    this.persist();
-  }
-
-  // Public CRUD operations
-  public createEnquiry(data: Omit<EnquiryRecord, 'id' | 'created_at' | 'status'>): EnquiryRecord {
-    const id = 'ENQ-' + crypto.randomBytes(3).toString('hex').toUpperCase();
-    const created_at = new Date().toISOString();
-    const record: EnquiryRecord = {
+    const record = {
       ...data,
       id,
-      created_at,
-      status: 'New',
+      created_at: new Date().toISOString(),
+      status: 'New' as EnquiryStatus,
     };
 
-    this.memoryEnquiries.set(id, record);
-    this.persist();
-    return record;
+    const { data: inserted, error } = await supabase
+      .from('enquiries')
+      .insert(record)
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Supabase createEnquiry error:', error);
+      throw new Error(`Failed to save enquiry: ${error.message}`);
+    }
+
+    return inserted as EnquiryRecord;
   }
 
-  public getEnquiry(id: string): EnquiryRecord | undefined {
-    return this.memoryEnquiries.get(id);
+  /*
+   * Get one enquiry
+   */
+  public async getEnquiry(
+    id: string
+  ): Promise<EnquiryRecord | undefined> {
+    const { data, error } = await supabase
+      .from('enquiries')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (error) {
+      console.error('Supabase getEnquiry error:', error);
+      throw new Error(`Failed to retrieve enquiry: ${error.message}`);
+    }
+
+    return data as EnquiryRecord | undefined;
   }
 
-  public listEnquiries(filter?: {
+  /*
+   * List enquiries with search and filters
+   */
+  public async listEnquiries(filter?: {
     search?: string;
     genre?: string;
     status?: string;
     startDate?: string;
     endDate?: string;
-  }): EnquiryRecord[] {
-    let list = Array.from(this.memoryEnquiries.values());
+  }): Promise<EnquiryRecord[]> {
+    let query = supabase
+      .from('enquiries')
+      .select('*')
+      .order('created_at', { ascending: false });
 
     if (filter?.search) {
-      const q = filter.search.toLowerCase().trim();
-      list = list.filter(
-        (item) =>
-          item.client_name.toLowerCase().includes(q) ||
-          item.book_title.toLowerCase().includes(q) ||
-          item.author_name.toLowerCase().includes(q) ||
-          item.email.toLowerCase().includes(q) ||
-          item.id.toLowerCase().includes(q)
-      );
+      const q = filter.search.trim();
+
+      if (q) {
+        query = query.or(
+          `client_name.ilike.%${q}%,book_title.ilike.%${q}%,author_name.ilike.%${q}%,email.ilike.%${q}%,id.ilike.%${q}%`
+        );
+      }
     }
 
     if (filter?.genre && filter.genre !== 'all') {
-      list = list.filter((item) => item.genre.toLowerCase() === filter.genre?.toLowerCase());
+      query = query.ilike('genre', filter.genre);
     }
 
     if (filter?.status && filter.status !== 'all') {
-      list = list.filter((item) => item.status === filter.status);
+      query = query.eq('status', filter.status);
     }
 
     if (filter?.startDate) {
-      const start = new Date(filter.startDate).getTime();
-      list = list.filter((item) => new Date(item.created_at).getTime() >= start);
+      query = query.gte('created_at', filter.startDate);
     }
 
     if (filter?.endDate) {
-      const end = new Date(filter.endDate).getTime();
-      list = list.filter((item) => new Date(item.created_at).getTime() <= end);
+      query = query.lte('created_at', filter.endDate);
     }
 
-    // Sort descending by date (newest first)
-    return list.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    const { data, error } = await query;
+
+    if (error) {
+      console.error('Supabase listEnquiries error:', error);
+      throw new Error(`Failed to list enquiries: ${error.message}`);
+    }
+
+    return (data || []) as EnquiryRecord[];
   }
 
-  public updateStatus(id: string, status: EnquiryStatus, notes?: string): EnquiryRecord | null {
-    const existing = this.memoryEnquiries.get(id);
-    if (!existing) return null;
+  /*
+   * Update enquiry status and admin notes
+   */
+  public async updateStatus(
+    id: string,
+    status: EnquiryStatus,
+    notes?: string
+  ): Promise<EnquiryRecord | null> {
+    const updateData: {
+      status: EnquiryStatus;
+      admin_notes?: string;
+    } = {
+      status,
+    };
 
-    existing.status = status;
     if (notes !== undefined) {
-      existing.admin_notes = notes;
+      updateData.admin_notes = notes;
     }
 
-    this.memoryEnquiries.set(id, existing);
-    this.persist();
-    return existing;
+    const { data, error } = await supabase
+      .from('enquiries')
+      .update(updateData)
+      .eq('id', id)
+      .select()
+      .maybeSingle();
+
+    if (error) {
+      console.error('Supabase updateStatus error:', error);
+      throw new Error(`Failed to update enquiry: ${error.message}`);
+    }
+
+    return data as EnquiryRecord | null;
   }
 
-  public getStats() {
-    const all = Array.from(this.memoryEnquiries.values());
+  /*
+   * Dashboard statistics
+   */
+  public async getStats() {
+    const { data, error } = await supabase
+      .from('enquiries')
+      .select('status, word_count');
+
+    if (error) {
+      console.error('Supabase getStats error:', error);
+      throw new Error(`Failed to retrieve statistics: ${error.message}`);
+    }
+
+    const all = (data || []) as {
+      status: EnquiryStatus;
+      word_count: number | null;
+    }[];
+
     return {
       total: all.length,
       new: all.filter((i) => i.status === 'New').length,
       contacted: all.filter((i) => i.status === 'Contacted').length,
-      inDiscussion: all.filter((i) => i.status === 'In Discussion').length,
-      published: all.filter((i) => i.status === 'Published').length,
+      inDiscussion: all.filter(
+        (i) => i.status === 'In Discussion'
+      ).length,
+      published: all.filter(
+        (i) => i.status === 'Published'
+      ).length,
       closed: all.filter((i) => i.status === 'Closed').length,
-      totalWordsEstimated: all.reduce((sum, item) => sum + (Number(item.word_count) || 0), 0),
+      totalWordsEstimated: all.reduce(
+        (sum, item) => sum + (Number(item.word_count) || 0),
+        0
+      ),
     };
   }
 
-  public recordEmail(log: Omit<EmailLogRecord, 'id' | 'sent_at'>): EmailLogRecord {
+  /*
+   * Email logging
+   * Kept local for now.
+   */
+  public recordEmail(
+    log: Omit<EmailLogRecord, 'id' | 'sent_at'>
+  ): EmailLogRecord {
     const record: EmailLogRecord = {
       ...log,
-      id: 'EML-' + crypto.randomBytes(3).toString('hex').toUpperCase(),
+      id:
+        'EML-' +
+        crypto.randomBytes(3).toString('hex').toUpperCase(),
       sent_at: new Date().toISOString(),
     };
+
     this.memoryOutbox.unshift(record);
+
     if (this.memoryOutbox.length > 200) {
       this.memoryOutbox = this.memoryOutbox.slice(0, 200);
     }
+
     this.persistOutbox();
+
     return record;
   }
 

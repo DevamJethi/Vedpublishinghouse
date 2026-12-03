@@ -1,89 +1,86 @@
 import React from 'react';
-import { Compass, BookCheck, Sparkles, Shield, RefreshCw, MessageSquare } from 'lucide-react';
+import { Banknote, Clock, UserCheck, ShieldCheck, Award, BookOpen } from 'lucide-react';
+import { publisherConfig } from '../../publisher.config';
 
 export const WhyChooseUs: React.FC = () => {
-  const principles = [
+  const benefits = [
     {
-      num: 'I',
-      title: 'Professional Publishing Support',
-      desc: 'You collaborate with dedicated publishing advisors who understand current industry benchmarks, wholesale demands, and literary market trends.',
-      icon: <Compass className="w-5 h-5 text-editorial-crimson" />,
+      title: "Affordable & Fair Pricing",
+      desc: "High quality publishing, printing, and binding made accessible for professors, researchers, debut authors, and students without hidden charges.",
+      icon: <Banknote className="w-6 h-6 text-brand-blue" />,
+      tag: "Cost Effective",
     },
     {
-      num: 'II',
-      title: 'Personalized Author Assistance',
-      desc: 'You are never routed through anonymous ticketing queues. Your book is assigned a named editorial director who shepherds your manuscript at every milestone.',
-      icon: <Sparkles className="w-5 h-5 text-editorial-crimson" />,
+      title: "Guaranteed On-Time Delivery",
+      desc: "We strictly observe your academic submission timelines, university deadlines, and book launch dates with precision logistics.",
+      icon: <Clock className="w-6 h-6 text-brand-blue" />,
+      tag: "Punctual Delivery",
     },
     {
-      num: 'III',
-      title: 'Quality Editorial Standards',
-      desc: 'Our editors follow the rigorous Chicago Manual of Style. We respect and amplify your authorial voice without imposing corporate homogenization.',
-      icon: <BookCheck className="w-5 h-5 text-editorial-crimson" />,
+      title: "Personalized Author Mentorship",
+      desc: "Direct guidance throughout the writing, proofreading, typesetting, and printing journey led personally by Dr. Haresh B. Dayatar.",
+      icon: <UserCheck className="w-6 h-6 text-brand-blue" />,
+      tag: "Direct Support",
     },
     {
-      num: 'IV',
-      title: 'Bespoke Typographic Design',
-      desc: 'We shun automated software templates. Each book is custom-typeset with classical margins, proportioned gutters, tailored drop caps, and bespoke chapter headpieces.',
-      icon: <Shield className="w-5 h-5 text-editorial-crimson" />,
+      title: "100% Author Ownership",
+      desc: "You retain total legal rights, copyright, and royalties. We never hold your intellectual property hostage.",
+      icon: <ShieldCheck className="w-6 h-6 text-brand-blue" />,
+      tag: "100% Rights",
     },
     {
-      num: 'V',
-      title: 'End-to-End Publishing Process',
-      desc: 'From initial structural analysis through final warehouse dispatch, every single phase is handled under one cohesive, accountable roof.',
-      icon: <RefreshCw className="w-5 h-5 text-editorial-crimson" />,
+      title: "Government ISBN Assignment",
+      desc: "Official 13-digit ISBN allocation, barcode creation, and catalog deposit ensuring your book is universally recognized.",
+      icon: <Award className="w-6 h-6 text-brand-blue" />,
+      tag: "Official Registry",
     },
     {
-      num: 'VI',
-      title: '100% Rights & Transparent Royalties',
-      desc: 'You maintain absolute ownership of your copyright, audio rights, foreign translation rights, and film/TV adaptation potential. No ambiguous clauses.',
-      icon: <MessageSquare className="w-5 h-5 text-editorial-crimson" />,
+      title: "Archival Printing & Binding",
+      desc: "Smyth sewn hardbounds, gold foil embossing, and crisp printing crafted to preserve your research and literature for decades.",
+      icon: <BookOpen className="w-6 h-6 text-brand-blue" />,
+      tag: "Premium Quality",
     },
   ];
 
   return (
-    <section id="why-us" className="py-20 md:py-32 bg-white border-b border-parchment-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why-us" className="py-16 md:py-24 bg-white border-b border-slate-100 relative overflow-hidden">
+      {/* Decorative Dot Matrix in corner */}
+      <div className="absolute top-10 right-10 dot-grid-cyan w-24 h-24 opacity-40 pointer-events-none"></div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <span className="text-xs uppercase tracking-[0.25em] font-semibold text-editorial-crimson">
-            03 &bull; The Aethelgard Difference
-          </span>
-          <div className="h-[1px] bg-parchment-300 w-16"></div>
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 py-1 px-3 bg-blue-50 text-brand-blue text-xs font-bold rounded-full mb-3">
+            <span>WHY CHOOSE VED PUBLISHING</span>
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-900 tracking-tight">
+            Publishing support built around <br />
+            <span className="text-brand-blue">your work and your rights.</span>
+          </h2>
+          <p className="mt-4 text-base text-charcoal-600 leading-relaxed">
+            {publisherConfig.name} brings uncompromising academic rigor, artisanal book craft, and sincere author collaboration to every project we undertake.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-16">
-          <div className="lg:col-span-6">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal-950 leading-tight">
-              Craftsmanship over mass production. Partnership over transaction.
-            </h2>
-          </div>
-          <div className="lg:col-span-6">
-            <p className="text-base text-charcoal-600 leading-relaxed">
-              Mainstream conglomerates frequently consign midlist authors to neglect, while self-publishing platforms leave writers stranded without editorial judgment. We offer the ideal synthesis: the uncompromising standards and prestige of a heritage publishing house, coupled with full author sovereignty and speed.
-            </p>
-          </div>
-        </div>
-
-        {/* Asymmetrical Editorial Showcase */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {principles.map((item) => (
+        {/* Benefits Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {benefits.map((item, index) => (
             <div
-              key={item.num}
-              className="p-8 border border-parchment-300 bg-parchment-50/50 hover:bg-parchment-50 transition-colors flex flex-col justify-between"
+              key={index}
+              className="p-7 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-brand-blue/30 shadow-subtle hover:shadow-lift transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="font-serif font-bold text-2xl text-editorial-crimson">
-                    {item.num}
-                  </span>
-                  <div className="p-2 bg-white rounded-sm border border-parchment-200">
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm">
                     {item.icon}
                   </div>
+                  <span className="text-[11px] font-bold text-brand-blue bg-blue-50 px-2.5 py-1 rounded-full">
+                    {item.tag}
+                  </span>
                 </div>
 
-                <h3 className="font-serif text-xl font-bold text-charcoal-900 mb-3">
+                <h3 className="font-serif text-lg font-bold text-charcoal-800 mb-2">
                   {item.title}
                 </h3>
 
@@ -92,8 +89,9 @@ export const WhyChooseUs: React.FC = () => {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-parchment-200 text-[11px] font-mono uppercase tracking-wider text-charcoal-400">
-                Institutional Guarantee
+              <div className="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+                <span>Ved Publishing House Guarantee</span>
+                <span className="text-emerald-600 font-bold">Verified</span>
               </div>
             </div>
           ))}

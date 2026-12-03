@@ -1,131 +1,157 @@
 import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, PhoneCall, Award, BookOpen, CheckCircle, Sparkles } from 'lucide-react';
 import { publisherConfig } from '../../publisher.config';
+import { VedLogo } from './VedLogo';
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-parchment-50 pt-12 pb-20 md:pt-20 md:pb-32 border-b border-parchment-200">
-      {/* Editorial Watermark Texture */}
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.03] select-none"
-        aria-hidden="true"
-      >
-        <div className="absolute -right-24 -top-24 text-[240px] font-serif font-bold text-charcoal-900 leading-none">
-          A&H
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section className="relative overflow-hidden bg-white pt-10 pb-16 md:pt-16 md:pb-24">
+      {/* Decorative Background Accents matching Theme Reference 1 */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
-          {/* Left Column: Text & CTAs */}
-          <div className="lg:col-span-7 flex flex-col space-y-6">
+          {/* Left Column: Headline & Action */}
+          <div className="lg:col-span-7 flex flex-col space-y-6 relative z-10">
             
-            {/* Top Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 self-start py-1 px-3 bg-parchment-100 border border-parchment-300 text-charcoal-700 text-xs font-medium tracking-widest uppercase rounded-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-editorial-crimson"></span>
-              Accepting Submissions for 2025–2026
+            {/* Playful Geometric Quarter-Circle Accent from Theme Reference 1 */}
+            <div className="flex items-center gap-4">
+              <div className="relative w-12 h-12 flex-shrink-0">
+                <div className="w-12 h-12 rounded-full overflow-hidden flex">
+                  <div className="w-6 h-12 bg-brand-cyan"></div>
+                  <div className="w-6 h-12 bg-brand-yellow"></div>
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-2 py-1 px-3 bg-brand-blueLight border border-blue-200 text-brand-blue text-xs font-bold tracking-wider uppercase rounded-full">
+                <Sparkles className="w-3.5 h-3.5 text-brand-blue" />
+                <span>One Stop Solution for Academic & Professional Publishing</span>
+              </div>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold text-charcoal-950 tracking-tight leading-[1.08]">
-              Your Story Deserves to Be <span className="italic font-normal text-editorial-crimson">Published.</span>
-            </h1>
+            {/* Brand Name + Logo */}
+            <div className="space-y-4">
+              <div className="flex items-center justify-start">
+                <VedLogo size="lg" className="max-w-full" />
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-none text-charcoal-900">
+                {publisherConfig.name}
+              </h1>
+            </div>
 
-            {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-charcoal-700 max-w-2xl leading-relaxed font-normal">
-              At {publisherConfig.shortName}, we partner with authors, scholars, and distinctive storytellers to transform manuscripts into heirloom-quality books. From developmental editing to bespoke typography, fine press printing, and worldwide bookstore placement—we champion your work with unyielding dedication.
+            {/* Supporting Description */}
+            <p className="text-base sm:text-lg text-charcoal-600 max-w-xl leading-relaxed">
+              From official <strong>ISBN registration</strong> and <strong>high-quality printing</strong> to <strong>thesis & research project binding</strong>, Ved Publishing House turns your intellect and creativity into professionally crafted books.
             </p>
 
-            {/* Action Buttons */}
+            {/* Action Buttons matching Theme Reference 1 */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <a
                 href="#enquiry"
-                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-semibold tracking-wider uppercase text-parchment-50 bg-editorial-crimson hover:bg-editorial-burgundy transition-all duration-200 shadow-lift hover:shadow-elevated rounded-sm text-center"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 text-sm font-bold text-white bg-brand-blue hover:bg-brand-blueHover transition-all duration-200 rounded-lg shadow-lift hover:shadow-elevated text-center"
               >
-                <span>Submit Your Book</span>
-                <ArrowRight className="w-4 h-4 ml-2.5" />
+                <span>Publish Your Book Now</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
 
               <a
-                href="#services"
-                className="inline-flex items-center justify-center px-7 py-4 text-xs sm:text-sm font-semibold tracking-wider uppercase text-charcoal-800 bg-transparent hover:bg-parchment-100 border border-parchment-300 hover:border-charcoal-400 transition-all duration-200 rounded-sm text-center"
+                href={publisherConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-charcoal-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors rounded-lg text-center"
               >
-                <span>Explore Our Services</span>
+                <PhoneCall className="w-4 h-4 text-emerald-600" />
+                <span>Talk with Director</span>
               </a>
             </div>
 
-            {/* Trust Markers */}
-            <div className="pt-6 border-t border-parchment-200 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-charcoal-600">
+            {/* Key Trust Checkmarks from Poster */}
+            <div className="pt-6 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-medium text-charcoal-700">
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-editorial-crimson shrink-0" />
-                <span>100% Rights Retained</span>
+                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>ISBN Certified</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-editorial-crimson shrink-0" />
-                <span>Global Wholesaler Supply</span>
+                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>Thesis & Project Print</span>
               </div>
               <div className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-editorial-crimson shrink-0" />
-                <span>Master Book Designers</span>
+                <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>100% Author Rights</span>
               </div>
+            </div>
+
+            {/* Bottom-left Decorative Dot Matrix Pattern from Theme Reference 1 */}
+            <div className="pt-4">
+              <div className="dot-grid-red w-36 h-8 opacity-70"></div>
             </div>
 
           </div>
 
-          {/* Right Column: Editorial Bookcraft Visual */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          {/* Right Column: Bauhaus Geometric Art Bookcraft Composition */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end relative">
             <div className="relative w-full max-w-md">
               
-              {/* Background Folio Shadow Card */}
-              <div className="absolute -inset-2 bg-gradient-to-tr from-parchment-300 to-parchment-200 rounded-sm transform rotate-1 opacity-60"></div>
+              {/* Top-Right Purple Dot Matrix from Theme Reference 1 */}
+              <div className="absolute -top-6 -right-6 dot-grid-purple w-28 h-20 opacity-80 pointer-events-none"></div>
 
-              {/* Main Folio Plate */}
-              <div className="relative bg-white border border-parchment-300 p-8 sm:p-10 shadow-lift rounded-sm">
+              {/* Main Geometric Canvas */}
+              <div className="relative w-full h-[420px] bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 flex items-center justify-center shadow-lift">
                 
-                {/* Book Header / Running Head */}
-                <div className="flex justify-between items-center border-b border-parchment-200 pb-4 mb-8 text-[11px] font-serif tracking-[0.2em] uppercase text-charcoal-500">
-                  <span>CHAPTER I</span>
-                  <span>THE FIRST EDITION</span>
+                {/* Yellow Vertical Wave Graphic from Reference 1 */}
+                <div className="absolute top-0 right-0 w-32 h-full bg-brand-yellow/90 transform translate-x-8 rounded-l-[80px]"></div>
+
+                {/* Overlapping Circles & Arches from Reference 1 */}
+                {/* Large divided circle (Cyan + Blue) */}
+                <div className="absolute top-8 left-12 w-48 h-48 rounded-full overflow-hidden flex shadow-md">
+                  <div className="w-24 h-48 bg-brand-cyan"></div>
+                  <div className="w-24 h-48 bg-brand-blue"></div>
                 </div>
 
-                {/* Chapter Opening Layout */}
-                <div className="space-y-4">
-                  <div className="font-serif text-2xl sm:text-3xl text-charcoal-900 leading-snug">
-                    <span className="float-left font-serif text-5xl sm:text-6xl leading-none mr-3 text-editorial-crimson font-bold">
-                      T
+                {/* Vibrant Coral/Red Accent Circle */}
+                <div className="absolute top-36 left-4 w-16 h-16 rounded-full bg-brand-red shadow-sm"></div>
+
+                {/* Arched Blue Column Pillar */}
+                <div className="absolute bottom-0 left-1/3 w-28 h-64 bg-brand-blue rounded-t-[56px] shadow-lift flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-brand-cyan/80"></div>
+                </div>
+
+                {/* Mint Green Small Accent */}
+                <div className="absolute top-12 right-12 w-6 h-6 rounded-full bg-emerald-400"></div>
+
+                {/* Floating Publisher Editorial Card */}
+                <div className="absolute bottom-6 inset-x-6 bg-white/95 backdrop-blur-md p-5 rounded-xl border border-slate-100 shadow-elevated z-20">
+                  <div className="flex items-center justify-between gap-3 mb-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-lg bg-brand-blue flex items-center justify-center text-white">
+                        <BookOpen className="w-4 h-4" />
+                      </div>
+                      <span className="font-bold text-xs text-charcoal-900 uppercase tracking-wider">
+                        VED PUBLISHING HOUSE
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
+                      Trusted Results
                     </span>
-                    he art of bookcraft is not merely about ink on bound paper. It is the architectural housing of human conscience and endurance.
                   </div>
 
-                  <p className="text-xs sm:text-sm text-charcoal-600 leading-relaxed font-serif italic pt-2">
-                    "Every book published under the Aethelgard & Holt imprint is treated as a lasting cultural artifact—engineered to be read, revered, and handed down across generations."
-                  </p>
-                </div>
-
-                {/* Publisher Seal & Specification Tag */}
-                <div className="mt-10 pt-6 border-t border-parchment-200 flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full border border-editorial-crimson/30 flex items-center justify-center text-editorial-crimson">
-                      <span className="font-serif text-xs font-bold">A&H</span>
-                    </div>
-                    <div className="text-[10px] text-charcoal-600 leading-tight">
-                      <div className="font-semibold text-charcoal-800">COLOPHON & ARCHIVE</div>
-                      <div>Library of Congress Standard</div>
-                    </div>
-                  </div>
-
-                  <div className="text-[10px] font-mono uppercase bg-parchment-100 text-charcoal-600 px-2 py-1 rounded border border-parchment-200">
-                    Est. 1998
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-charcoal-500">
+                    <span className="font-semibold text-charcoal-800">
+                      Dr. Haresh B. Dayatar
+                    </span>
+                    <span className="text-brand-blue font-bold">
+                      ISBN Registered
+                    </span>
                   </div>
                 </div>
 
               </div>
 
-              {/* Floating Award/Notice Ribbon */}
-              <div className="absolute -bottom-4 -left-4 bg-charcoal-900 text-parchment-50 py-2.5 px-4 rounded-sm shadow-lift text-xs font-serif flex items-center gap-2 border border-charcoal-800">
-                <span className="w-1.5 h-1.5 rounded-full bg-editorial-crimson"></span>
-                <span>Editorial Submissions Active</span>
+              {/* Floating Quality Seal Badge from Poster */}
+              <div className="absolute -bottom-4 -left-4 bg-charcoal-900 text-white py-2.5 px-4 rounded-xl shadow-elevated text-xs flex items-center gap-2.5 border border-slate-700 z-30">
+                <Award className="w-4 h-4 text-brand-yellow shrink-0" />
+                <div>
+                  <div className="font-bold text-[11px]">Quality Service</div>
+                  <div className="text-[9px] text-slate-300">Trusted Publishing Results</div>
+                </div>
               </div>
 
             </div>

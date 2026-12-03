@@ -7,12 +7,13 @@
     "dev:client": "vite",
     "dev:server": "tsx watch server/index.ts",
     "dev": "concurrently -k -n \"CLIENT,SERVER\" -c \"blue,green\" \"vite\" \"tsx watch server/index.ts\"",
-    "build:client": "tsc -b && vite build",
+    "build:client": "tsc --noEmit && vite build",
     "build:server": "esbuild server/index.ts --bundle --platform=node --packages=external --format=esm --outdir=dist/server",
     "build": "npm run build:client && npm run build:server",
     "start": "node dist/server/index.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
     "clsx": "^2.1.1",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { publisherConfig } from '../../publisher.config';
-import { Menu, X, Lock } from 'lucide-react';
+import { VedLogo } from './VedLogo';
+import { Phone, Lock, Menu, X, ArrowRight } from 'lucide-react';
 
 interface NavbarProps {
   onOpenAdmin: () => void;
@@ -12,18 +13,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { label: 'About', href: '#about' },
+    { label: 'Home', href: '#' },
     { label: 'Services', href: '#services' },
-    { label: 'Why Choose Us', href: '#why-us' },
     { label: 'Process', href: '#process' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Why Us', href: '#why-us' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -31,80 +31,78 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
     <header
       className={`sticky top-0 z-40 transition-all duration-300 ${
         isScrolled
-          ? 'bg-parchment-50/95 backdrop-blur-md shadow-subtle border-b border-parchment-300 py-3.5'
-          : 'bg-parchment-50 border-b border-parchment-200 py-5'
+          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100 py-3'
+          : 'bg-white border-b border-slate-100 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Logo & Publisher Name */}
+        <div className="flex items-center justify-between gap-4">
           <a
             href="#"
-            className="flex items-center gap-3.5 group focus:outline-none"
+            className="flex items-center group focus:outline-none focus:ring-2 focus:ring-brand-blue rounded-md"
             aria-label={`${publisherConfig.name} Home`}
           >
-            {/* Publisher Monogram Mark */}
-            <div className="w-10 h-10 rounded-sm bg-editorial-crimson flex items-center justify-center text-parchment-50 shadow-sm transition-transform duration-200 group-hover:scale-105">
-              <span className="font-serif font-bold text-lg tracking-wider">A&H</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif font-bold text-lg sm:text-xl tracking-tight text-charcoal-950 group-hover:text-editorial-crimson transition-colors">
-                {publisherConfig.shortName}
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal-500 font-medium -mt-0.5">
-                Publishers &bull; Est. {publisherConfig.foundedYear}
-              </span>
-            </div>
+            <VedLogo size="lg" className="scale-[1.04]" />
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-charcoal-700">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal-700">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="hover:text-editorial-crimson transition-colors duration-150 py-1 border-b border-transparent hover:border-editorial-crimson text-sm"
+                className="hover:text-brand-blue transition-colors duration-150 py-1 font-medium"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Desktop Right CTAs */}
-          <div className="hidden lg:flex items-center gap-4">
-            <button
-              onClick={onOpenAdmin}
-              className="text-charcoal-500 hover:text-charcoal-900 text-xs flex items-center gap-1.5 px-2.5 py-1.5 rounded transition-colors border border-transparent hover:border-parchment-300"
-              title="Publisher Admin Portal"
-              aria-label="Publisher Admin Portal"
+          {/* Desktop Direct Actions (Phone & Submit CTA) */}
+          <div className="hidden sm:flex items-center gap-3">
+            <a
+              href={publisherConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors"
+              title="Chat with Dr. Haresh B. Dayatar on WhatsApp"
             >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Portal</span>
-            </button>
+              <Phone className="w-3.5 h-3.5" />
+              <span>{publisherConfig.contact.phoneFormatted}</span>
+            </a>
 
             <a
               href="#enquiry"
-              className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-wider uppercase text-parchment-50 bg-editorial-crimson hover:bg-editorial-burgundy transition-all duration-200 shadow-sm rounded-sm"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold tracking-wide text-white bg-brand-blue hover:bg-brand-blueHover transition-all duration-200 shadow-lift hover:shadow-elevated rounded-lg"
             >
-              Submit Your Manuscript
+              <span>Publish Book</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </a>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
             <button
               onClick={onOpenAdmin}
-              className="text-charcoal-500 p-2"
-              title="Admin Portal"
-              aria-label="Admin Portal"
+              className="text-slate-400 hover:text-slate-700 p-2 rounded-lg transition-colors border border-transparent hover:border-slate-200"
+              title="Editorial Admin Portal"
+              aria-label="Editorial Portal"
             >
               <Lock className="w-4 h-4" />
             </button>
+          </div>
+
+          {/* Mobile Menu & Quick Phone */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={`tel:${publisherConfig.contact.phone}`}
+              className="sm:hidden p-2 text-emerald-600 bg-emerald-50 rounded-lg"
+              title="Call Publisher"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-charcoal-700 hover:text-charcoal-950 focus:outline-none focus:ring-2 focus:ring-editorial-crimson"
+              className="p-2 text-charcoal-700 hover:text-charcoal-950 focus:outline-none focus:ring-2 focus:ring-brand-blue rounded-lg"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -114,28 +112,48 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-parchment-200 bg-parchment-50 px-4 pt-4 pb-6 mt-3 shadow-lift">
-          <nav className="flex flex-col space-y-3">
+        <div className="lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 mt-3 shadow-elevated">
+          <nav className="flex flex-col space-y-2.5">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-base font-medium text-charcoal-800 hover:text-editorial-crimson py-2 border-b border-parchment-100"
+                className="text-base font-medium text-charcoal-800 hover:text-brand-blue py-1.5 border-b border-slate-50"
               >
                 {link.label}
               </a>
             ))}
-            <div className="pt-2">
+            <div className="pt-3 flex flex-col gap-2">
+              <a
+                href={publisherConfig.contact.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call/WhatsApp: {publisherConfig.contact.phoneFormatted}</span>
+              </a>
               <a
                 href="#enquiry"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center px-4 py-3 text-sm font-semibold tracking-wider uppercase text-parchment-50 bg-editorial-crimson hover:bg-editorial-burgundy transition-colors text-center rounded-sm"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-brand-blue hover:bg-brand-blueHover rounded-lg shadow-sm"
               >
-                Submit Your Manuscript
+                <span>Submit Your Manuscript</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAdmin();
+                }}
+                className="w-full py-2 text-xs text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Publisher Admin Portal</span>
+              </button>
             </div>
           </nav>
         </div>

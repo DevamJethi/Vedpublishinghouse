@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <rect width="48" height="48" rx="4" fill="#782333"/>
-  <!-- Elegant Book / Architectural Monogram -->
-  <path d="M12 36V14C12 12.8954 12.8954 12 14 12H22C23.1046 12 24 12.8954 24 14V36C24 36 21 34 14 34C12.8954 34 12 34.8954 12 36Z" fill="#FBF9F5"/>
-  <path d="M36 36V14C36 12.8954 35.1046 12 34 12H26C24.8954 12 24 12.8954 24 14V36C24 36 27 34 34 34C35.1046 34 36 34.8954 36 36Z" fill="#ECE6DA"/>
-  <line x1="24" y1="12" x2="24" y2="36" stroke="#5B1624" stroke-width="1.5"/>
-  <path d="M17 19H20" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M17 23H20" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M28 19H31" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
-  <path d="M28 23H31" stroke="#782333" stroke-width="1.5" stroke-linecap="round"/>
+﻿<svg xmlns=http://www.w3.org/2000/svg viewBox=0 0 100 100 fill=none>
+  <!-- Open Book Base -->
+  <path d=M50 78 C35 72 20 74 12 78 L12 60 C22 56 36 54 50 60 C64 54 78 56 88 60 L88 78 C80 74 65 72 50 78 Z fill=#132E63/>
+  <path d=M50 74 C36 68 22 70 15 74 L15 62 C24 58 37 57 50 62 C63 57 76 58 85 62 L85 74 C78 70 64 68 50 74 Z fill=#2563EB/>
+  
+  <!-- Left Green Petal / Leaf -->
+  <path d=M38 52 C30 46 26 34 32 26 C38 32 40 42 38 52 Z fill=#10B981/>
+  <!-- Middle-Left Orange Leaf -->
+  <path d=M44 48 C40 38 41 24 48 18 C52 26 50 38 44 48 Z fill=#F59E0B/>
+  <!-- Middle-Right Cyan Leaf -->
+  <path d=M54 48 C58 38 57 24 50 18 C46 26 48 38 54 48 Z fill=#06B6D4/>
+  <!-- Right Navy / Blue Leaf -->
+  <path d=M60 52 C68 46 72 34 66 26 C60 32 58 42 60 52 Z fill=#1E40AF/>
+  <!-- Central Spark of Knowledge / Light -->
+  <circle cx=49 cy=18 r=4.5 fill=#F59E0B/>
 </svg>

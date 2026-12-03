@@ -32,6 +32,8 @@ enquiryRouter.get('/publisher-info', (_req: Request, res: Response) => {
 
 // Submit a new book publishing enquiry
 enquiryRouter.post('/enquiries', async (req: Request, res: Response): Promise<void> => {
+  console.log('🔥 ENQUIRY ROUTE HIT');
+  console.log('📦 REQUEST BODY:', req.body);
   try {
     const {
       client_name,
@@ -110,17 +112,22 @@ enquiryRouter.post('/enquiries', async (req: Request, res: Response): Promise<vo
       errors.book_description = 'Please provide a brief description of your book (at least 20 characters).';
     }
 
+    if (!Array.isArray(services_required) || services_required.length === 0) {
+      errors.services_required = 'Please select at least one publishing service.';
+    }
+
     if (Object.keys(errors).length > 0) {
       res.status(400).json({
         success: false,
-        message: 'Please resolve the highlighted submission validation errors.',
+        message: 'Please fill in the form again, correct the highlighted fields, and submit again.',
         errors,
       });
       return;
     }
 
+    
     // Persist to secure database
-    const newEnquiry = db.createEnquiry({
+    const newEnquiry = await db.createEnquiry({
       client_name: client_name.trim(),
       email: email.trim().toLowerCase(),
       phone: phone.trim(),
@@ -140,7 +147,7 @@ enquiryRouter.post('/enquiries', async (req: Request, res: Response): Promise<vo
       manuscript_file_name: manuscript_file_name ? String(manuscript_file_name).trim() : undefined,
       manuscript_file_url: manuscript_file_url ? String(manuscript_file_url).trim() : undefined,
     });
-
+console.log('✅ SUPABASE ENQUIRY CREATED:', newEnquiry); 
     // Send complete email dispatch to the configured publisher email
     const emailResult = await sendEnquiryNotificationEmail(newEnquiry);
 
@@ -156,7 +163,7 @@ enquiryRouter.post('/enquiries', async (req: Request, res: Response): Promise<vo
     console.error('Error processing enquiry submission:', err);
     res.status(500).json({
       success: false,
-      message: 'An unexpected error occurred while recording your enquiry. Please try again or contact the editorial desk directly.',
+      message: 'We could not submit your enquiry. Please fill in the form again and submit again, or contact the editorial desk directly.',
     });
   }
 });

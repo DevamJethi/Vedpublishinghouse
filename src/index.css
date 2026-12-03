@@ -1,17 +1,17 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', 'Noto Serif Gujarati', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Gujarati', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8F5;
-    color: #171513;
+    background-color: #FFFFFF;
+    color: #0F172A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -22,40 +22,64 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, .font-editorial {
+  h1, h2, h3, h4, .font-display {
     font-family: var(--font-serif);
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     letter-spacing: -0.015em;
   }
 
-  /* Focus visible accessibility styling */
   :focus-visible {
-    outline: 2px solid #782333;
+    outline: 2px solid #2563EB;
     outline-offset: 2px;
   }
 }
 
-/* Custom editorial scrollbar */
+/* Dot Grid Patterns matching Theme Reference */
+.dot-grid-cyan {
+  background-image: radial-gradient(#06B6D4 2px, transparent 2px);
+  background-size: 14px 14px;
+}
+
+.dot-grid-purple {
+  background-image: radial-gradient(#8B5CF6 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+
+.dot-grid-blue {
+  background-image: radial-gradient(#2563EB 2px, transparent 2px);
+  background-size: 14px 14px;
+}
+
+.dot-grid-white {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.4) 2px, transparent 2px);
+  background-size: 16px 16px;
+}
+
+.dot-grid-red {
+  background-image: radial-gradient(#EF233C 2.5px, transparent 2.5px);
+  background-size: 16px 16px;
+}
+
+/* Custom modern scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F1E9;
+  background: #F8FAFC;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C8BCA6;
+  background: #CBD5E1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #A99B83;
+  background: #2563EB;
 }
 
-/* Smooth fade in / reveal animations */
-@keyframes editorialFadeUp {
+/* Smooth reveal animation */
+@keyframes bookuFadeUp {
   from {
     opacity: 0;
     transform: translateY(16px);
@@ -67,10 +91,9 @@
 }
 
 .animate-fade-up {
-  animation: editorialFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: bookuFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

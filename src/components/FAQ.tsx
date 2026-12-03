@@ -1,46 +1,33 @@
 import React, { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
-import { publisherConfig } from '../../publisher.config';
+import { Plus, Minus, HelpCircle } from 'lucide-react';
 
 export const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     {
-      q: 'How do I submit my book to Aethelgard & Holt?',
-      a: 'You can submit your work through our online Publishing Enquiry Dossier above. We ask for basic contact details, your manuscript summary, approximate word count, and current status. Our acquisitions team reviews every dossier and responds within two business days.',
+      q: 'How do I submit my book?',
+      a: 'You can submit your details and synopsis directly through our online client publishing form above. Once submitted, your details are immediately emailed to our editorial desk (vedpublishinghouse@gmail.com). Dr. Haresh B. Dayatar and our team will review your proposal and contact you within 24 hours via WhatsApp or Phone.',
     },
     {
-      q: 'Do I need a fully completed manuscript to enquire?',
-      a: 'Not necessarily. While complete manuscripts allow for immediate structural evaluation, we regularly review book proposals, sample chapters, and detailed outlines—especially for non-fiction, academic monographs, and multi-volume series.',
+      q: 'Will my book receive an official ISBN?',
+      a: 'Yes, absolutely. We provide official 13-digit ISBN assignment, barcode generation, and legal catalog registration for books published under Ved Publishing House.',
     },
     {
-      q: 'What genres do you publish?',
-      a: `We publish across a wide spectrum of literary and commercial categories, including Literary Fiction, Memoirs, Essays, History, Philosophy, Science Fiction, Poetry, and Children's Literature. We seek works distinguished by strong voice, thoughtful narrative, or rigorous scholarship.`,
+      q: 'Can I print thesis and project reports?',
+      a: 'Yes. We specialize in university-standard thesis printing, dissertation binding, and project reports with premium golden foil embossing, durable hardbounds, and archival paper satisfying UGC and university guidelines.',
     },
     {
-      q: 'Do you provide professional editing and proofreading?',
-      a: 'Yes. Every project undergoes developmental editing, line editing, and rigorous copyediting according to the Chicago Manual of Style. Our veteran editors work closely with you to refine your syntax, pacing, and argument while honoring your authentic voice.',
+      q: 'કઈ ભાષાઓમાં પુસ્તક પ્રકાશિત થઈ શકે છે? (Which languages are supported?)',
+      a: 'We actively publish and format books in Gujarati (ગુજરાતી), English, Hindi (हिन्दी), Sanskrit (संस्कृतम्), and bilingual/multilingual editions.',
     },
     {
-      q: 'Do you design custom book covers and interior layouts?',
-      a: 'All book typography and cover artwork are created completely custom by our senior art directors. We never use generic templates or algorithmic design generators. You receive multiple bespoke cover concepts and interior sample spreads.',
+      q: 'What is the printing and binding quality?',
+      a: 'We utilize state-of-the-art high-definition digital and offset printing presses. For binding, we offer reinforced smyth-sewn bookbinding, thermal perfect binding, and deluxe hardbound covers with long-lasting shelf life.',
     },
     {
-      q: 'Can you publish both print editions and e-books?',
-      a: 'Yes. We engineer simultaneous release formats: archival hardcover with foil-stamped cloth bindings and dust jackets, trade paperbacks, and meticulously validated digital editions (Kindle, ePub) formatted for seamless rendering across all e-readers.',
-    },
-    {
-      q: 'What distribution channels do you provide?',
-      a: 'We distribute via Ingram, Baker & Taylor, Amazon, Barnes & Noble, Bookshop.org, and an extensive network of independent booksellers and university libraries across 36 countries, ensuring your book can be ordered anywhere worldwide.',
-    },
-    {
-      q: 'How long does the complete publishing journey take?',
-      a: 'Depending on the depth of editing required and printing specifications, our typical publication timeline ranges from 90 to 150 days. We maintain transparent milestone schedules from initial draft through book launch.',
-    },
-    {
-      q: 'Do I retain the rights and intellectual property to my book?',
-      a: 'Yes, unequivocally. You retain 100% of your copyright, subsidiary rights, foreign translation rights, and film/audio adaptation potential. We believe an author should never surrender ownership of their life\'s work.',
+      q: 'Do I retain 100% rights?',
+      a: 'Yes, 100%. Under Ved Publishing House, you maintain total intellectual property, author copyright, and royalties over your book and research work.',
     },
   ];
 
@@ -49,61 +36,60 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-20 md:py-32 bg-white border-b border-parchment-200">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-16 md:py-24 bg-white border-b border-slate-100">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Eyebrow & Title */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 py-1 px-3 bg-parchment-100 border border-parchment-300 text-charcoal-700 text-xs font-medium tracking-widest uppercase rounded-sm mb-4">
-            Author Guidance
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 py-1 px-3 bg-blue-50 text-brand-blue text-xs font-bold rounded-full mb-3">
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>FREQUENTLY ASKED QUESTIONS</span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal-950 mb-4">
-            Frequently Asked Questions
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal-900 tracking-tight">
+            Everything You Need to Know
           </h2>
-          <p className="text-sm sm:text-base text-charcoal-600">
-            Clear, honest answers regarding our acquisitions policy, rights preservation, production standards, and global reach.
+          <p className="mt-3 text-sm text-charcoal-600">
+            Clear answers to common questions about publishing, printing, ISBN, and thesis formatting.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="divide-y divide-parchment-200 border-y border-parchment-200">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
+        <div className="space-y-4">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
             return (
-              <div key={idx} className="py-6 transition-colors">
+              <div
+                key={index}
+                className={`border rounded-2xl transition-all duration-200 overflow-hidden ${
+                  isOpen ? 'bg-slate-50 border-brand-blue/30 shadow-subtle' : 'bg-white border-slate-200'
+                }`}
+              >
                 <button
                   type="button"
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full flex items-center justify-between text-left focus:outline-none group"
+                  onClick={() => toggleFaq(index)}
+                  className="w-full text-left p-5 flex items-center justify-between gap-4 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-serif text-lg sm:text-xl font-bold text-charcoal-900 group-hover:text-editorial-crimson transition-colors pr-4">
+                  <span className="font-serif font-bold text-base sm:text-lg text-charcoal-900 leading-snug">
                     {faq.q}
                   </span>
-                  <div className="w-8 h-8 rounded-full border border-parchment-300 flex items-center justify-center shrink-0 text-charcoal-500 group-hover:border-editorial-crimson group-hover:text-editorial-crimson transition-colors">
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                      isOpen ? 'bg-brand-blue text-white' : 'bg-slate-100 text-charcoal-600'
+                    }`}
+                  >
                     {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="mt-4 pr-12 text-sm sm:text-base text-charcoal-600 leading-relaxed animate-fade-up">
-                    <p>{faq.a}</p>
+                  <div className="px-5 pb-5 pt-1 text-sm text-charcoal-600 leading-relaxed border-t border-slate-200/60 animate-fade-up">
+                    {faq.a}
                   </div>
                 )}
               </div>
             );
           })}
-        </div>
-
-        {/* Additional query prompt */}
-        <div className="mt-12 text-center text-xs sm:text-sm text-charcoal-600">
-          Have an inquiry not answered here? Reach our submissions editor directly at{' '}
-          <a
-            href={`mailto:${publisherConfig.contact.submissionsEmail}`}
-            className="text-editorial-crimson font-medium underline underline-offset-4 hover:text-editorial-burgundy"
-          >
-            {publisherConfig.contact.submissionsEmail}
-          </a>
         </div>
 
       </div>

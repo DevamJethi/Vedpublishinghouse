@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../lib/api';
 import {
   Lock,
   Search,
@@ -56,7 +57,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       const headers = { Authorization: `Bearer ${token}` };
 
       // Fetch stats
-      const statsRes = await fetch('/api/admin/stats', { headers });
+      const statsRes = await fetch(apiUrl('/api/admin/stats'), { headers });
       if (statsRes.ok) {
         const statsData = await statsRes.json();
         setStats(statsData.stats);
@@ -94,7 +95,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       if (computedStart) params.append('startDate', computedStart);
       if (computedEnd) params.append('endDate', computedEnd);
 
-      const enqRes = await fetch(`/api/admin/enquiries?${params.toString()}`, { headers });
+      const enqRes = await fetch(apiUrl(`/api/admin/enquiries?${params.toString()}`), { headers });
       if (enqRes.ok) {
         const enqData = await enqRes.json();
         setEnquiries(enqData.enquiries || []);
@@ -104,7 +105,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
       }
 
       // Fetch outbox
-      const outboxRes = await fetch('/api/admin/outbox', { headers });
+      const outboxRes = await fetch(apiUrl('/api/admin/outbox'), { headers });
       if (outboxRes.ok) {
         const outboxData = await outboxRes.json();
         setOutbox(outboxData.outbox || []);
@@ -135,7 +136,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     setIsLoggingIn(true);
 
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
@@ -158,7 +159,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
   const handleLogout = () => {
     if (token) {
-      fetch('/api/admin/logout', {
+      fetch(apiUrl('/api/admin/logout'), {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       }).catch(() => {});
@@ -171,7 +172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     if (!selectedEnquiry || !token) return;
     setUpdatingStatus(true);
     try {
-      const res = await fetch(`/api/admin/enquiries/${selectedEnquiry.id}/status`, {
+      const res = await fetch(apiUrl(`/api/admin/enquiries/${selectedEnquiry.id}/status`), {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -197,7 +198,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
     if (!selectedEnquiry || !token) return;
     setUpdatingStatus(true);
     try {
-      const res = await fetch(`/api/admin/enquiries/${selectedEnquiry.id}/status`, {
+      const res = await fetch(apiUrl(`/api/admin/enquiries/${selectedEnquiry.id}/status`), {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
@@ -929,13 +930,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
       {/* PREVIEW MODAL: HTML Email Preview */}
       {previewHtml && (
-        <div className="fixed inset-0 z-70 bg-charcoal-950/80 flex justify-center items-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-[70] bg-charcoal-950/80 flex justify-center items-center p-4 overflow-y-auto">
           <div className="bg-white border border-parchment-300 w-full max-w-4xl max-h-[90vh] flex flex-col rounded-sm overflow-hidden shadow-elevated">
             <div className="bg-charcoal-900 text-white px-4 py-3 flex items-center justify-between">
               <span className="text-xs font-mono uppercase tracking-wider">
                 Delivered Email HTML Rendering Preview
               </span>
-              <button onClick={() => setPreviewHtml(null)} className="text-white hover:text-parchment-300">
+              <button
+                type="button"
+                aria-label="Close email preview"
+                onClick={() => setPreviewHtml(null)}
+                className="text-white hover:text-parchment-300"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
